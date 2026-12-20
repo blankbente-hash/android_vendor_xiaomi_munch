@@ -1,0 +1,46 @@
+; RAM-only graphics trial. No access to block devices or persistent log files.
+(type munch_gfxlog)
+(roletype object_r munch_gfxlog)
+(typeattributeset domain (munch_gfxlog))
+(type munch_gfxlog_exec)
+(roletype object_r munch_gfxlog_exec)
+(typeattributeset file_type (munch_gfxlog_exec))
+(typeattributeset exec_type (munch_gfxlog_exec))
+(typeattributeset vendor_file_type (munch_gfxlog_exec))
+(typetransition init_202604 munch_gfxlog_exec process munch_gfxlog)
+(allow init_202604 munch_gfxlog_exec (file (read getattr map execute open)))
+(allow init_202604 munch_gfxlog (process (transition siginh rlimitinh)))
+(allow munch_gfxlog munch_gfxlog_exec (file (read getattr map execute open entrypoint)))
+(allow munch_gfxlog init_202604 (fd (use)))
+(allow munch_gfxlog kmsg_device_202604 (chr_file (write)))
+(allow munch_gfxlog socket_device_202604 (dir (search)))
+(allow munch_gfxlog logdr_socket_202604 (sock_file (write)))
+(allow munch_gfxlog logd_202604 (unix_stream_socket (connectto)))
+(allow munch_gfxlog self (unix_stream_socket (create connect read write)))
+; drmGetDevices2 reads the platform and DRM device identities via sysfs.
+; The path matches munch's card0 and renderD128 links in the Phase 4 audit.
+(genfscon sysfs "/devices/platform/soc@0/ae00000.display-subsystem/ae01000.display-controller/uevent" (u object_r sysfs_gpu ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc@0/ae00000.display-subsystem/ae01000.display-controller/drm" (u object_r sysfs_gpu ((s0) (s0))))
+; The DRM composer controls only the panel backlight. The write modes are
+; assigned by the matching RAM-only ueventd rules in vendor/etc/ueventd.rc.
+(genfscon sysfs "/devices/platform/soc@0/ae00000.display-subsystem/ae94000.dsi/ae94000.dsi.0/backlight/ae94000.dsi.0" (u object_r vendor_sysfs_graphics ((s0) (s0))))
+; Existing platform Health HAL read permissions for the munch power supplies.
+(genfscon sysfs "/devices/platform/soc@0/8c0000.geniqup/888000.i2c/i2c-16/16-0055/power_supply/bq27z561-0" (u object_r sysfs_batteryinfo ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:charger@1000/power_supply/pm8150b-usb" (u object_r sysfs_batteryinfo ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:typec@1500/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500" (u object_r sysfs_batteryinfo ((s0) (s0))))
+; Mainline soc@0 wakeup sources read by system_suspend (overrides inherited sysfs/sysfs_batteryinfo).
+(genfscon sysfs "/devices/platform/soc@0/8c0000.geniqup/888000.i2c/i2c-16/16-0055/power_supply/bq27z561-0/wakeup" (u object_r sysfs_wakeup ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:charger@1000/power_supply/pm8150b-usb/wakeup" (u object_r sysfs_wakeup ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:typec@1500/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/wakeup" (u object_r sysfs_wakeup ((s0) (s0))))
+(genfscon sysfs "/devices/platform/gpio-keys/wakeup" (u object_r sysfs_wakeup ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:rtc@6000/wakeup" (u object_r sysfs_wakeup ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:rtc@6000/rtc/rtc0/wakeup" (u object_r sysfs_wakeup ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:rtc@6000/rtc/rtc0/alarmtimer.0.auto/wakeup" (u object_r sysfs_wakeup ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:pon@800/c440000.spmi:pmic@0:pon@800:pwrkey/wakeup" (u object_r sysfs_wakeup ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:pon@800/c440000.spmi:pmic@0:pon@800:resin/wakeup" (u object_r sysfs_wakeup ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:charger@1000/wakeup" (u object_r sysfs_wakeup ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:typec@1500/wakeup" (u object_r sysfs_wakeup ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc@0/1c00000.pci/pci0000:00/0000:00:00.0/0000:01:00.0/mhi0/wakeup" (u object_r sysfs_wakeup ((s0) (s0))))
+; Generic AOSP Wi-Fi HAL (com.android.hardware.wifi.apex) enumerates interfaces via NETLINK_ROUTE.
+(allow hal_wifi_default hal_wifi_default (netlink_route_socket (read write create bind getattr setopt nlmsg_read nlmsg_readpriv nlmsg_write)))
+(allowx hal_wifi_default hal_wifi_default (nlmsg netlink_route_socket ((range 0x10 0x7a))))

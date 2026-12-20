@@ -1,0 +1,3 @@
+(typeattributeset hal_gatekeeper_client (keystore_202604))
+(allow keystore_202604 hal_gatekeeper_default (memfd_file (read write getattr map)))
+(allow hal_gatekeeper_default keystore_202604 (memfd_file (read write getattr map)))
