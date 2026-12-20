@@ -1,0 +1,3 @@
+<manifest version="1.0" type="device" target-level="202404">
+    <!-- Android 16 services supply their own VINTF fragments. -->
+</manifest>

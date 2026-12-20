@@ -1,3 +1,5 @@
+> **Android 16 branch**  Use munch-vendor.mk with the matching LineageOS device tree. The Android 17 notes below describe the earlier trial.
+
 # POCO F4 (munch) · Android 17 development vendor
 
 This repository builds a temporary vendor layer for the [Linux 6.6 port](https://github.com/blankbente-hash/android_kernel_xiaomi_sm8250).
