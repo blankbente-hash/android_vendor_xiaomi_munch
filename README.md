@@ -1,66 +1,34 @@
-> **Android 16 branch**  Use munch-vendor.mk with the matching LineageOS device tree. The Android 17 notes below describe the earlier trial.
+# Vendor tree for POCO F4 (munch) · LineageOS 23.2 (Android 16)
 
-## Private inputs for LineageOS 23.2
+This tree supplies the vendor configuration, hardware service definitions,
+camera integration and SELinux policy for the unofficial POCO F4 build.
+Check out `lineage-23.2-munch-6.6` at `vendor/xiaomi/munch` alongside the
+[device tree](https://github.com/blankbente-hash/android_device_xiaomi_munch/tree/lineage-23.2-munch-6.6) and [Linux 6.6.144 kernel](https://github.com/blankbente-hash/android_kernel_xiaomi_sm8250/tree/lineage-23.2-munch-6.6).
 
-Use the matching `lineage-23.2-munch-6.6` kernel and device branches.
-Stage the files listed in [proprietary-blobs.mk](proprietary-blobs.mk)
-under `vendor/xiaomi/munch/proprietary/` using the source paths in that file.
-These local inputs include the modem and camera services, libraries and
-configuration files. Run [stage-firmware.py](stage-firmware.py) with your
-firmware directory to verify and stage the separate firmware inputs.
-The build fetches the pinned Mesa package through [fetch-mesa.sh](fetch-mesa.sh).
-Keep proprietary files and firmware out of Git.
+**[Full LineageOS 23.2 build guide](https://github.com/blankbente-hash/android_device_xiaomi_munch/tree/lineage-23.2-munch-6.6#build-the-rom)**
 
-# POCO F4 (munch) · Android 17 development vendor
+## Stage private inputs
 
-This repository builds a temporary vendor layer for the [Linux 6.6 port](https://github.com/blankbente-hash/android_kernel_xiaomi_sm8250).
-The V44 integration uses the existing PenguinOS partitions as read-only
-inputs. Changes are staged in memory. There is no standalone vendor.img here.
+Start in the Android source root. Supply your own matching files from a source
+you are authorized to use. Keep firmware, extracted binaries and keys private.
 
-## Components
+1. Place the files listed in [proprietary-blobs.mk](proprietary-blobs.mk) under
+   `vendor/xiaomi/munch/proprietary/`. Preserve the source path on the left
+   of each copy rule, including `bin/`, `lib64/` and `etc/`.
+2. Prepare a separate firmware directory matching [firmware.mk](firmware.mk).
+   It should contain the required `ath11k/`, `qca/` and `qcom/` subdirectories
+   and regulatory database files. Replace the example path below.
 
-| Source | Purpose |
-| --- | --- |
-| [path_a.py](path_a.py) | Verify development APEX payloads, adapt the manifest, service labels and product properties |
-| [stage.py](graphics/prebuilt/stage.py) | Assemble Mesa, minigbm, DRM composer, Bluetooth, Wi-Fi and the camera experiment |
-| [abi_compat.cpp](graphics/prebuilt/abi_compat.cpp) | Bridge specific mapper methods to the older MSM minigbm driver |
-| [elfcheck.py](graphics/prebuilt/elfcheck.py) | Check shared libraries and symbols against Android and the ROM |
-| [gatekeeper.cil](gatekeeper.cil) and [diagnostic.cil](graphics/diagnostic.cil) | Additional development SELinux rules |
-| [camera_munch.c](graphics/camera_munch.c) | Experimental Camera3 module for the OV8856 path |
-| [validate_aidl.py](graphics/prebuilt/validate_aidl.py) | Check the packed V44 images and graphics integration |
+```bash
+python3 vendor/xiaomi/munch/stage-firmware.py /path/to/firmware
+```
 
-## Build with the device repository
+The staging script checks each firmware file against [inputs.sha256](inputs.sha256)
+before copying it. During the ROM build, [fetch-mesa.sh](fetch-mesa.sh) verifies
+the pinned Linaro 20250311 package and extracts the ARM64 Mesa libraries.
 
-Start with the [device assembly instructions](https://github.com/blankbente-hash/android_device_xiaomi_munch/tree/android-17).
-The assembler copies [the source list](sources.txt) into a new local workspace.
-Keep all external inputs there. The paths below are relative to that workspace.
+## Integration and credits
 
-* Place matching extracted ext4 images under `~/.cache/munch-caf-build/caf_build/`.
-  The device scripts check the ROM files against their reference hashes.
-* Under `android/ref/ci/`, supply the Android 17 composer and CF gralloc
-  APEXes. The KeyMint, Gatekeeper and Wi-Fi packages can also be fetched by
-  [path_a.py](path_a.py) from the pinned CI build.
-* Under `android/graphics/prebuilt/cache/`, supply the Linaro archive
-  `linaro.tgz`, extracted Mesa files under `lib/` and `lib64/`, the matching
-  `sm8x50-super.img.gz` and its selected vendor files under `donor/files/`.
-  Put extracted CF gralloc files in `cf-gralloc/` and the matching ROM's
-  system C++ runtime in `rom/lib64/libc++.so`.
-* Supply the GPU, wireless and regulatory files under `firmware/`.
-  See [the V44 input checksums](inputs.sha256) for exact paths. Run
-  `sha256sum -c /path/to/android_vendor_xiaomi_munch/inputs.sha256` from
-  the staged workspace to check these inputs once populated.
-  The checksums identify files and do not grant redistribution rights.
-
-Run the device packer followed by `python3 android/graphics/prebuilt/validate_aidl.py`.
-The older `validate.py` in the same directory targets a legacy image profile.
-
-## Limits
-
-Software KeyMint and Gatekeeper provide no hardware-backed key protection.
-Use blank volatile storage only. Never sign into accounts or enter real
-credentials. Audio uses a stub. Camera and wireless hardware still require
-device testing. The diagnostic logger can expose private information over
-USB. Keep all logs, output images, firmware and extracted files local.
-
-See [credits and licensing](NOTICE.md). Contributions should identify their
-source revisions and include the validation performed with matching inputs.
+[munch-vendor.mk](munch-vendor.mk) selects the vendor components.
+Hardware support remains experimental. The development build uses software
+KeyMint and Gatekeeper. See [source credits and licenses](NOTICE.md).
