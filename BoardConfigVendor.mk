@@ -5,3 +5,5 @@ include device/xiaomi/munch/graphics/BoardConfig.mk
 BOARD_VENDOR_SEPOLICY_DIRS += device/linaro/dragonboard/sepolicy
 BOARD_VENDOR_SEPOLICY_DIRS += vendor/xiaomi/munch/sepolicy
 DEVICE_MANIFEST_FILE := vendor/xiaomi/munch/manifest.xml
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+BUILD_BROKEN_DUP_RULES := true

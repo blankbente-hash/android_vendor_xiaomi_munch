@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Build matching HALs from the Android 16 source tree. No Android 17 overlays.
+# Build matching HALs from the Android 16 source tree + staged munch modem/camera/HAL prebuilts.
 $(call inherit-product, device/xiaomi/munch/graphics/product.mk)
 
 PRODUCT_PACKAGES += \
@@ -13,7 +13,19 @@ PRODUCT_PACKAGES += \
     android.hardware.power-service.example \
     android.hardware.power.stats-service.example \
     android.hardware.drm-service.clearkey \
-    android.hardware.lights-service.example
+    android.hardware.lights-service.example \
+    rfs_mdm_mpss_hlos_symlink \
+    rfs_mdm_mpss_ramdumps_symlink \
+    rfs_mdm_mpss_readonly_firmware_symlink \
+    rfs_mdm_mpss_readonly_vendor_firmware_symlink \
+    rfs_mdm_mpss_readwrite_symlink \
+    rfs_mdm_mpss_shared_symlink \
+    rfs_msm_mpss_hlos_symlink \
+    rfs_msm_mpss_ramdumps_symlink \
+    rfs_msm_mpss_readonly_firmware_symlink \
+    rfs_msm_mpss_readonly_vendor_firmware_symlink \
+    rfs_msm_mpss_readwrite_symlink \
+    rfs_msm_mpss_shared_symlink
 
 PRODUCT_VENDOR_PROPERTIES += media.c2.hal.selection=aidl
 PRODUCT_COPY_FILES += \
@@ -28,3 +40,4 @@ $(foreach conf,bluetooth_audio_policy_configuration_7_0 r_submix_audio_policy_co
     $(eval PRODUCT_COPY_FILES += frameworks/av/services/audiopolicy/config/$(conf).xml:$(TARGET_COPY_OUT_VENDOR)/etc/$(conf).xml))
 
 include vendor/xiaomi/munch/firmware.mk
+include vendor/xiaomi/munch/proprietary-blobs.mk

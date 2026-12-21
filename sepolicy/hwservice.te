@@ -1,0 +1,2 @@
+type vendor_hal_iwlan_hwservice, hwservice_manager_type;
+type vendor_hal_dataconnection_hwservice, hwservice_manager_type;

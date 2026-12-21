@@ -1,3 +1,3 @@
-<manifest version="1.0" type="device" target-level="202404">
-    <!-- Android 16 services supply their own VINTF fragments. -->
+<manifest version="9.0" type="device" target-level="6">
+    <!-- Target level 6 keeps hwservicemanager enabled for HIDL radio@1.5 and camera.provider@2.4. -->
 </manifest>

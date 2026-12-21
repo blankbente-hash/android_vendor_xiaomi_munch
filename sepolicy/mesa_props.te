@@ -1,0 +1,4 @@
+get_prop(domain, vendor_mesa_prop)
+get_prop(surfaceflinger, vendor_hwc_prop)
+get_prop(system_server, vendor_hwc_prop)
+get_prop(shell, vendor_hwc_prop)

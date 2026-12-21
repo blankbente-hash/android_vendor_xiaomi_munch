@@ -1,0 +1,15 @@
+set_prop(vendor_init, vendor_radio_prop)
+set_prop(vendor_init, vendor_camera_aux_prop)
+set_prop(vendor_init, vendor_mesa_prop)
+set_prop(vendor_init, vendor_hwc_prop)
+allow vendor_init vendor_radio_data_file:dir create_dir_perms;
+allow vendor_init vendor_radio_data_file:file create_file_perms;
+allow vendor_init vendor_netmgr_data_file:dir create_dir_perms;
+allow vendor_init vendor_netmgr_data_file:file create_file_perms;
+allow vendor_init vendor_mdmhelperdata_data_file:dir create_dir_perms;
+allow vendor_init vendor_persist_rfs_file:dir create_dir_perms;
+allow vendor_init vendor_persist_rfs_shared_hlos_file:dir create_dir_perms;
+allow vendor_init unlabeled:dir rw_dir_perms;
+allow vendor_init vendor_qmuxd_socket:dir create_dir_perms;
+allow vendor_init vendor_netmgrd_socket:dir create_dir_perms;
+allow vendor_init vendor_sysfs_torch:file { setattr getattr open };

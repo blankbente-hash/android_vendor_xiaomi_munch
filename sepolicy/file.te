@@ -1,0 +1,10 @@
+type firmware_file, fs_type, contextmount_type, vendor_file_type;
+type vendor_mdmhelperdata_data_file, file_type, data_file_type, vendor_file_type;
+type vendor_qmuxd_socket, file_type, vendor_file_type;
+type vendor_netmgrd_socket, file_type, vendor_file_type;
+type vendor_rild_socket, file_type, vendor_file_type;
+type vendor_radio_data_file, file_type, data_file_type, vendor_file_type;
+type vendor_netmgr_data_file, file_type, data_file_type, vendor_file_type;
+type vendor_persist_rfs_file, file_type, vendor_file_type;
+type vendor_persist_rfs_shared_hlos_file, file_type, vendor_file_type;
+type vendor_sysfs_torch, sysfs_type, fs_type;

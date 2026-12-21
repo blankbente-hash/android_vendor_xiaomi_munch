@@ -11,3 +11,4 @@ PRODUCT_COPY_FILES += vendor/xiaomi/munch/firmware/qcom/a650_sqe.fw:$(TARGET_COP
 PRODUCT_COPY_FILES += vendor/xiaomi/munch/firmware/qcom/a650_zap.elf:$(TARGET_COPY_OUT_VENDOR)/firmware/qcom/sm8250/a650_zap.mbn
 PRODUCT_COPY_FILES += vendor/xiaomi/munch/firmware/regulatory.db:$(TARGET_COPY_OUT_VENDOR)/firmware/regulatory.db
 PRODUCT_COPY_FILES += vendor/xiaomi/munch/firmware/regulatory.db.p7s:$(TARGET_COPY_OUT_VENDOR)/firmware/regulatory.db.p7s
+PRODUCT_COPY_FILES += vendor/xiaomi/munch/firmware/qcom/sdx55m/sbl1.mbn:$(TARGET_COPY_OUT_VENDOR)/firmware/qcom/sdx55m/sbl1.mbn

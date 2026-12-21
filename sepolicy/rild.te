@@ -1,0 +1,37 @@
+hwbinder_use(rild)
+allow rild self:qipcrtr_socket create_socket_perms;
+allow rild self:netlink_route_socket { create_socket_perms nlmsg_read nlmsg_write };
+allow rild self:netlink_generic_socket create_socket_perms;
+allow rild self:socket create_socket_perms;
+allow rild self:udp_socket create_socket_perms;
+allow rild self:capability { net_admin net_raw };
+allow rild self:capability2 block_suspend;
+allow rild firmware_file:dir r_dir_perms;
+allow rild firmware_file:file r_file_perms;
+allow rild firmware_file:lnk_file r_file_perms;
+allow rild vendor_data_file:dir search;
+allow rild vendor_radio_data_file:dir create_dir_perms;
+allow rild vendor_radio_data_file:file { create_file_perms watch watch_reads };
+allow rild vendor_qmuxd_socket:dir create_dir_perms;
+allow rild vendor_qmuxd_socket:sock_file create_file_perms;
+allow rild vendor_netmgrd_socket:dir r_dir_perms;
+allow rild vendor_netmgrd_socket:sock_file rw_file_perms;
+allow rild vendor_netmgrd:unix_stream_socket connectto;
+allow vendor_netmgrd rild:unix_stream_socket connectto;
+allow rild vendor_rild_socket:dir create_dir_perms;
+allow rild vendor_rild_socket:sock_file create_file_perms;
+allow rild vendor_mhi_device:chr_file rw_file_perms;
+set_prop(rild, vendor_radio_prop)
+set_prop(rild, radio_prop)
+add_hwservice(rild, hal_telephony_hwservice)
+add_hwservice(rild, hal_secure_element_hwservice)
+add_hwservice(rild, vendor_hal_iwlan_hwservice)
+add_hwservice(rild, vendor_hal_dataconnection_hwservice)
+binder_call(rild, radio)
+binder_call(radio, rild)
+binder_call(rild, secure_element)
+binder_call(secure_element, rild)
+allow radio vendor_hal_iwlan_hwservice:hwservice_manager find;
+allow radio vendor_hal_dataconnection_hwservice:hwservice_manager find;
+get_prop(radio, vendor_radio_prop)
+get_prop(system_server, vendor_radio_prop)

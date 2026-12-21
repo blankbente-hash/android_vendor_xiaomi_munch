@@ -1,5 +1,16 @@
 > **Android 16 branch**  Use munch-vendor.mk with the matching LineageOS device tree. The Android 17 notes below describe the earlier trial.
 
+## Private inputs for LineageOS 23.2
+
+Use the matching `lineage-23.2-munch-6.6` kernel and device branches.
+Stage the files listed in [proprietary-blobs.mk](proprietary-blobs.mk)
+under `vendor/xiaomi/munch/proprietary/` using the source paths in that file.
+These local inputs include the modem and camera services, libraries and
+configuration files. Run [stage-firmware.py](stage-firmware.py) with your
+firmware directory to verify and stage the separate firmware inputs.
+The build fetches the pinned Mesa package through [fetch-mesa.sh](fetch-mesa.sh).
+Keep proprietary files and firmware out of Git.
+
 # POCO F4 (munch) · Android 17 development vendor
 
 This repository builds a temporary vendor layer for the [Linux 6.6 port](https://github.com/blankbente-hash/android_kernel_xiaomi_sm8250).

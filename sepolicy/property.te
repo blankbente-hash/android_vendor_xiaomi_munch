@@ -1,0 +1,4 @@
+vendor_public_prop(vendor_radio_prop)
+vendor_public_prop(vendor_camera_aux_prop)
+vendor_public_prop(vendor_mesa_prop)
+vendor_public_prop(vendor_hwc_prop)

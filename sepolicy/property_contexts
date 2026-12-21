@@ -1,0 +1,9 @@
+persist.vendor.radio.                  u:object_r:vendor_radio_prop:s0
+vendor.camera.aux.                     u:object_r:vendor_camera_aux_prop:s0
+ro.vendor.camera.aux.                  u:object_r:vendor_camera_aux_prop:s0
+persist.vendor.camera.aux.             u:object_r:vendor_camera_aux_prop:s0
+persist.vendor.camera.expose.          u:object_r:vendor_camera_aux_prop:s0
+persist.vendor.camera.privapp.         u:object_r:vendor_camera_aux_prop:s0
+vendor.mesa.                           u:object_r:vendor_mesa_prop:s0
+vendor.hwc.                            u:object_r:vendor_hwc_prop:s0
+ro.vendor.hwc.                         u:object_r:vendor_hwc_prop:s0
