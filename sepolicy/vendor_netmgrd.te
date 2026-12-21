@@ -1,0 +1,38 @@
+type vendor_netmgrd, domain;
+type vendor_netmgrd_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_netmgrd)
+hwbinder_use(vendor_netmgrd)
+binder_use(vendor_netmgrd)
+
+allow vendor_netmgrd self:capability { net_admin net_raw setuid setgid setpcap dac_override };
+allow vendor_netmgrd self:qipcrtr_socket create_socket_perms;
+allow vendor_netmgrd self:netlink_route_socket { create_socket_perms nlmsg_read nlmsg_write };
+allow vendor_netmgrd self:netlink_xfrm_socket { create_socket_perms nlmsg_read nlmsg_write };
+allow vendor_netmgrd self:netlink_generic_socket create_socket_perms;
+allow vendor_netmgrd self:udp_socket create_socket_perms;
+allow vendor_netmgrd self:tcp_socket create_socket_perms;
+allow vendor_netmgrd self:rawip_socket create_socket_perms;
+allow vendor_netmgrd self:packet_socket create_socket_perms;
+allow vendor_netmgrd self:socket create_socket_perms;
+allowxperm vendor_netmgrd self:{ udp_socket tcp_socket } ioctl { 0x8900-0x89ff };
+allow vendor_netmgrd node:{ udp_socket tcp_socket } node_bind;
+allow vendor_netmgrd vendor_netmgrd_socket:dir create_dir_perms;
+allow vendor_netmgrd vendor_netmgrd_socket:sock_file create_file_perms;
+allow vendor_netmgrd vendor_qmuxd_socket:dir rw_dir_perms;
+allow vendor_netmgrd vendor_qmuxd_socket:sock_file create_file_perms;
+allow vendor_netmgrd vendor_data_file:dir search;
+allow vendor_netmgrd vendor_netmgr_data_file:dir create_dir_perms;
+allow vendor_netmgrd vendor_netmgr_data_file:file create_file_perms;
+allow vendor_netmgrd proc_net:file rw_file_perms;
+allow vendor_netmgrd sysfs_net:dir r_dir_perms;
+allow vendor_netmgrd sysfs_net:file rw_file_perms;
+allow vendor_netmgrd sysfs:dir r_dir_perms;
+allow vendor_netmgrd sysfs:file r_file_perms;
+allow vendor_netmgrd vendor_mhi_device:chr_file rw_file_perms;
+set_prop(vendor_netmgrd, vendor_radio_prop)
+allow vendor_netmgrd system_net_netd_hwservice:hwservice_manager find;
+binder_call(vendor_netmgrd, netd)
+binder_call(netd, vendor_netmgrd)
+allow netutils_wrapper vendor_netmgrd:fd use;
+allow netutils_wrapper vendor_netmgrd:fifo_file rw_file_perms;
+allow netutils_wrapper vendor_netmgrd:unix_stream_socket { read write };

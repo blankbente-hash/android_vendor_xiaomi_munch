@@ -25,3 +25,12 @@ The Apache-2.0 identifiers on the camera and logging sources refer to
 individual files. No blanket relicensing of unmarked material is intended.
 The ROM, APEXes, firmware, donor libraries and signing material are excluded.
 Preserve upstream notices and record any new imports with a revision and path.
+
+## Android 16 branch
+
+The [Android 16 Linaro package](https://releases.devboardsforandroid.linaro.org/vendor-packages/20250311/extract-linaro_devices-20250311.tgz)
+provides the five ARM64 Mesa libraries and the package-specific license.
+The fetch script checks the AOSP SHA-512 pin, preserves the bundled notice and
+adapts the upstream make rules for the munch target. The source tree excludes
+the downloaded binaries. The DRM composer and minigbm are built from Android
+16 source. The Android 17 software overlays above are unused on this branch.

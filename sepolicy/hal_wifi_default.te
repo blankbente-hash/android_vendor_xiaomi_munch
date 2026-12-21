@@ -1,0 +1,2 @@
+allow hal_wifi_default self:netlink_route_socket { nlmsg_read nlmsg_readpriv nlmsg_write create_socket_perms_no_ioctl };
+allowxperm hal_wifi_default self:netlink_route_socket nlmsg { 0x10-0x7a };

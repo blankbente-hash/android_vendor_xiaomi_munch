@@ -1,0 +1,15 @@
+allow hal_camera_default video_device:chr_file { rw_file_perms map watch watch_reads };
+allow hal_camera_default camera_device:chr_file { rw_file_perms map watch watch_reads };
+allow hal_camera_default device:dir r_dir_perms;
+allow hal_camera_default sysfs_leds:dir r_dir_perms;
+allow hal_camera_default sysfs_leds:lnk_file r_file_perms;
+allow hal_camera_default vendor_sysfs_torch:dir r_dir_perms;
+allow hal_camera_default vendor_sysfs_torch:file rw_file_perms;
+allow hal_camera_default dmabuf_system_heap_device:chr_file r_file_perms;
+allow hal_camera_default vendor_file:lnk_file r_file_perms;
+get_prop(hal_camera_default, vendor_camera_aux_prop)
+get_prop(cameraserver, vendor_camera_aux_prop)
+get_prop(system_app, vendor_camera_aux_prop)
+get_prop(priv_app, vendor_camera_aux_prop)
+get_prop(platform_app, vendor_camera_aux_prop)
+get_prop(untrusted_app_all, vendor_camera_aux_prop)
